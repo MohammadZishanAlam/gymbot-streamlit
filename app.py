@@ -9,45 +9,96 @@ load_dotenv()
 # Page Setup (Wide layout for a modern feel)
 st.set_page_config(page_title="Gymbot AI", layout="wide")
 
-# Custom CSS for a Modern Gym Aesthetic
+# Custom CSS for Dynamic Light and Dark Modes
 st.markdown("""
 <style>
-    /* Dark theme with high contrast */
-    .stApp {
-        background-color: #121212;
-        color: #E0E0E0;
+    /* ------------------------------------------------ */
+    /* LIGHT MODE: Pastel Gradient (From Light Image)   */
+    /* ------------------------------------------------ */
+    @media (prefers-color-scheme: light) {
+        .stApp {
+            /* Cyan to Light Yellow/Green pastel gradient */
+            background: linear-gradient(135deg, #ccffff 0%, #e5ffcc 50%, #ffffcc 100%);
+            color: #333333;
+        }
+        .stSidebar {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        h1 {
+            color: #008080; /* Deep teal for contrast */
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        h2, h3 {
+            color: #333333;
+        }
+        .stChatMessage {
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #00ced1;
+        }
+        .stButton>button {
+            background-color: #00ced1;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            width: 100%;
+        }
+        .stButton>button:hover {
+            background-color: #008b8b;
+            color: white;
+        }
     }
-    .stSidebar {
-        background-color: #1A1A1A;
-    }
-    /* Bold, aggressive typography for headers */
-    h1 {
-        color: #FF4B4B;
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-    }
-    h2, h3 {
-        color: #FFFFFF;
-    }
-    /* Styling the chat bubbles */
-    .stChatMessage {
-        background-color: #242424;
-        border-radius: 10px;
-        padding: 15px;
-        border-left: 4px solid #FF4B4B;
-    }
-    /* Clean button styling */
-    .stButton>button {
-        width: 100%;
-        border-radius: 5px;
-        background-color: #FF4B4B;
-        color: white;
-        font-weight: bold;
-    }
-    .stButton>button:hover {
-        background-color: #D43F3F;
-        color: white;
+
+    /* ------------------------------------------------ */
+    /* DARK MODE: Charcoal Grey with Neon Yellow Accent */
+    /* ------------------------------------------------ */
+    @media (prefers-color-scheme: dark) {
+        .stApp {
+            background-color: #36454F; /* Charcoal Grey */
+            color: #ccff00; /* Neon Yellow base text */
+        }
+        .stSidebar {
+            background-color: #2C3539; 
+        }
+        h1 {
+            /* Sunset gradient from the dark mode image applied to text */
+            background: linear-gradient(to bottom, #ffcc00, #ff9933, #ff6699, #993399, #330066);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        h2, h3, p, span, div {
+            color: #ccff00 !important;
+        }
+        .stChatMessage {
+            background-color: #4A535A;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #ccff00;
+        }
+        /* Keep actual chat bubble text white for reading clarity */
+        .stChatMessage p {
+            color: #ffffff !important; 
+        }
+        .stChatInputContainer textarea {
+            color: #ccff00 !important;
+        }
+        .stButton>button {
+            background-color: #ccff00;
+            color: #36454F !important;
+            font-weight: bold;
+            border-radius: 5px;
+            width: 100%;
+        }
+        .stButton>button:hover {
+            background-color: #b3e600;
+            color: #36454F !important;
+        }
     }
 </style>
 """, unsafe_allow_html=True)
