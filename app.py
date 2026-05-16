@@ -13,91 +13,95 @@ st.set_page_config(page_title="Gymbot AI", layout="wide")
 st.markdown("""
 <style>
     /* ------------------------------------------------ */
-    /* LIGHT MODE: Pastel Gradient (From Light Image)   */
+    /* LIGHT MODE: Clean Silver & Teal                  */
     /* ------------------------------------------------ */
     @media (prefers-color-scheme: light) {
         .stApp {
-            /* Cyan to Light Yellow/Green pastel gradient */
-            background: linear-gradient(135deg, #ccffff 0%, #e5ffcc 50%, #ffffcc 100%);
-            color: #333333;
+            background-color: #F8FAFC;
+            color: #1E293B;
         }
         .stSidebar {
-            background-color: rgba(255, 255, 255, 0.5);
+            background-color: #F1F5F9;
         }
         h1 {
-            color: #008080; /* Deep teal for contrast */
-            font-weight: 900;
+            color: #0F766E;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 1px;
         }
         h2, h3 {
-            color: #333333;
+            color: #334155;
         }
         .stChatMessage {
-            background-color: rgba(255, 255, 255, 0.7);
-            border-radius: 10px;
+            background-color: #FFFFFF;
+            border-radius: 8px;
             padding: 15px;
-            border-left: 4px solid #00ced1;
+            border-left: 4px solid #0D9488;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
         .stButton>button {
-            background-color: #00ced1;
+            background-color: #0D9488;
             color: white;
             font-weight: bold;
-            border-radius: 5px;
+            border-radius: 6px;
+            border: none;
             width: 100%;
         }
         .stButton>button:hover {
-            background-color: #008b8b;
+            background-color: #0F766E;
             color: white;
         }
     }
 
     /* ------------------------------------------------ */
-    /* DARK MODE: Charcoal Grey with Neon Yellow Accent */
+    /* DARK MODE: Midnight Slate & Electric Cyan        */
     /* ------------------------------------------------ */
     @media (prefers-color-scheme: dark) {
         .stApp {
-            background-color: #36454F; /* Charcoal Grey */
-            color: #ccff00; /* Neon Yellow base text */
+            background-color: #0F172A; /* Deep Midnight Blue */
+            color: #F8FAFC;
         }
         .stSidebar {
-            background-color: #2C3539; 
+            background-color: #1E293B; /* Slightly lighter slate for sidebar */
         }
         h1 {
-            /* Sunset gradient from the dark mode image applied to text */
-            background: linear-gradient(to bottom, #ffcc00, #ff9933, #ff6699, #993399, #330066);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 900;
+            color: #06B6D4; /* Electric Cyan */
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1.5px;
+            background: none; /* Removed the clashing gradient */
+            -webkit-text-fill-color: #06B6D4;
         }
         h2, h3, p, span, div {
-            color: #ccff00 !important;
+            color: #E2E8F0 !important;
+        }
+        /* Muting the caption text in the sidebar */
+        .stSidebar .css-17lntkn { 
+            color: #94A3B8 !important;
         }
         .stChatMessage {
-            background-color: #4A535A;
-            border-radius: 10px;
+            background-color: #1E293B;
+            border-radius: 8px;
             padding: 15px;
-            border-left: 4px solid #ccff00;
+            border-left: 4px solid #06B6D4;
         }
-        /* Keep actual chat bubble text white for reading clarity */
-        .stChatMessage p {
-            color: #ffffff !important; 
-        }
+        /* Fix the chat input box styling */
         .stChatInputContainer textarea {
-            color: #ccff00 !important;
+            color: #F8FAFC !important;
+            background-color: #1E293B !important;
+            border: 1px solid #334155 !important;
         }
         .stButton>button {
-            background-color: #ccff00;
-            color: #36454F !important;
+            background-color: #06B6D4;
+            color: #0F172A !important;
             font-weight: bold;
-            border-radius: 5px;
+            border-radius: 6px;
+            border: none;
             width: 100%;
         }
         .stButton>button:hover {
-            background-color: #b3e600;
-            color: #36454F !important;
+            background-color: #22D3EE;
+            color: #0F172A !important;
         }
     }
 </style>
